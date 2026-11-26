@@ -348,13 +348,59 @@ footer {
   font-size: 0.92rem;
 }
 
+footer .autor {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+footer .autor img {
+  width: 88px;
+  height: 88px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid var(--paper);
+  box-shadow: 0 6px 16px rgba(122, 31, 61, 0.18);
+  background: var(--blush);
+}
+
+footer .autor-texto {
+  max-width: 42rem;
+}
+
 footer .credito {
   margin: 0;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+footer .titulo-prof {
+  margin: 6px 0 0;
+  font-weight: 600;
+  color: var(--wine);
+  font-size: 0.92rem;
+}
+
+footer .descricao {
+  margin: 10px 0 0;
+  color: var(--ink-soft);
+  font-size: 0.88rem;
+  line-height: 1.55;
 }
 
 footer .ig {
   display: inline-block;
-  margin-top: 8px;
+  margin-top: 10px;
+}
+
+@media (min-width: 560px) {
+  footer .autor {
+    flex-direction: row;
+    align-items: flex-start;
+    text-align: left;
+    gap: 18px;
+  }
 }
 
 .oficial {
