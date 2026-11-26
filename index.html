@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Simulador de Hora Extra na 5x2 · Dani Sincera</title>
+  <meta name="description" content="Seu salário continua igual, mas sua hora extra pode valer mais. Simule o valor da hora extra nos divisores 220, 210 e 200, na escala 5x2.">
+  <meta name="author" content="Daniele Pires dos Santos">
+  <meta name="theme-color" content="#7A1F3D">
+  <meta property="og:title" content="Simulador de Hora Extra na 5x2 · Dani Sincera">
+  <meta property="og:description" content="Seu salário continua igual, mas sua hora extra pode valer mais.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:image" content="avatar.jpg">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237A1F3D'/%3E%3Cpath d='M32 48s-14-8.8-14-18.2C18 24 22.2 21 26.2 21c2.5 0 4.7 1.3 5.8 3.3C33.1 22.3 35.3 21 37.8 21 41.8 21 46 24 46 29.8 46 39.2 32 48 32 48z' fill='%23E0C36A'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,650;1,9..144,500&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="avatar-ring">
+        <img src="avatar.jpg" width="400" height="400" alt="Dani Sincera, personagem 3D">
+      </div>
+      <p class="brand">Dani Sincera <span class="heart" aria-hidden="true">♥</span></p>
+      <h1>Simulador de Hora Extra na 5x2</h1>
+      <p class="hook">Seu salário continua igual, mas sua hora extra pode valer mais.</p>
+    </header>
+
+    <main>
+      <form id="simulador" class="card" autocomplete="off" novalidate>
+        <h2>Simule o seu</h2>
+        <div class="campo" id="campo-salario">
+          <label for="salario">Salário mensal</label>
+          <input id="salario" name="salario" type="text" inputmode="decimal" enterkeyhint="next" placeholder="3.000,00" value="3.000,00" aria-describedby="salario-hint">
+          <span class="hint" id="salario-hint">Valor em reais, como no contracheque.</span>
+        </div>
+        <div class="campo" id="campo-adicional">
+          <label for="adicional">Adicional de hora extra (%)</label>
+          <input id="adicional" name="adicional" type="text" inputmode="decimal" enterkeyhint="next" placeholder="50" value="50" aria-describedby="adicional-hint">
+          <span class="hint" id="adicional-hint">Mínimo constitucional de 50% (CF, art. 7º, XVI). Pode ser maior se a categoria prever.</span>
+        </div>
+        <div class="campo" id="campo-horas">
+          <label for="horas">Quantidade de horas extras no mês</label>
+          <input id="horas" name="horas" type="text" inputmode="decimal" enterkeyhint="done" placeholder="20" value="20">
+        </div>
+        <p id="status" class="status" role="status"></p>
+      </form>
+
+      <section class="resultados" aria-label="Resultado da simulação">
+        <article class="div-card" id="card-220">
+          <h3>Divisor 220</h3>
+          <p class="jornada">44h semanais</p>
+          <p class="vigencia">Até 15 de dezembro de 2026</p>
+          <ul class="valores">
+            <li><span class="rotulo">Hora normal</span><span class="cifra" id="hora-normal-220">—</span></li>
+            <li><span class="rotulo">Hora extra</span><span class="cifra" id="hora-extra-220">—</span></li>
+            <li class="total"><span class="rotulo">Total no mês</span><span class="cifra" id="total-220">—</span></li>
+            <li><span class="rotulo">Diferença vs 220</span><span class="cifra" id="diff-220">—</span></li>
+          </ul>
+        </article>
+
+        <article class="div-card destaque" id="card-210">
+          <span class="selo">Próxima mudança</span>
+          <h3>Divisor 210</h3>
+          <p class="jornada">42h semanais</p>
+          <p class="vigencia">A partir de 16 de dezembro de 2026</p>
+          <ul class="valores">
+            <li><span class="rotulo">Hora normal</span><span class="cifra" id="hora-normal-210">—</span></li>
+            <li><span class="rotulo">Hora extra</span><span class="cifra" id="hora-extra-210">—</span></li>
+            <li class="total"><span class="rotulo">Total no mês</span><span class="cifra" id="total-210">—</span></li>
+            <li><span class="rotulo">Diferença vs 220</span><span class="cifra" id="diff-210">—</span></li>
+          </ul>
+        </article>
+
+        <article class="div-card" id="card-200">
+          <h3>Divisor 200</h3>
+          <p class="jornada">40h semanais</p>
+          <p class="vigencia">A partir de 16 de dezembro de 2027</p>
+          <ul class="valores">
+            <li><span class="rotulo">Hora normal</span><span class="cifra" id="hora-normal-200">—</span></li>
+            <li><span class="rotulo">Hora extra</span><span class="cifra" id="hora-extra-200">—</span></li>
+            <li class="total"><span class="rotulo">Total no mês</span><span class="cifra" id="total-200">—</span></li>
+            <li><span class="rotulo">Diferença vs 220</span><span class="cifra" id="diff-200">—</span></li>
+          </ul>
+        </article>
+      </section>
+
+      <div class="diferenca" id="faixa-diferenca">
+        <p>Diferença total entre os divisores 220 e 200</p>
+        <strong id="diferenca-200">—</strong>
+        <p class="sub">No divisor 210, a diferença já é de <span id="diferenca-210">—</span>.</p>
+      </div>
+
+      <p class="alerta">A primeira mudança está prevista para 16 de dezembro de 2026. Confira sua jornada, seu contracheque e as regras da sua categoria.</p>
+
+      <aside class="aviso">
+        <p><strong>Simulação simplificada, sem reflexos, outras parcelas remuneratórias ou particularidades contratuais. Prevalece a norma coletiva mais favorável.</strong></p>
+        <p>Esta ferramenta é educativa e não substitui um cálculo formal, um parecer técnico nem uma orientação jurídica. Não é um canal oficial do governo e não incentiva o ajuizamento de processo. Use para se informar e conferir o que já consta da sua jornada e do seu contracheque.</p>
+      </aside>
+
+      <section class="fontes">
+        <p><strong>Fontes da regra dos divisores</strong></p>
+        <ul>
+          <li><a href="https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc141.htm" target="_blank" rel="noopener noreferrer">Emenda Constitucional nº 141/2026</a></li>
+          <li><a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d13173.htm" target="_blank" rel="noopener noreferrer">Decreto nº 13.173/2026, art. 5º</a></li>
+          <li><a href="https://www.in.gov.br/web/dou/-/portaria-mte-n-2.041-de-19-de-novembro-de-2026-745783275" target="_blank" rel="noopener noreferrer">Portaria MTE nº 2.041/2026</a></li>
+        </ul>
+        <p>Fórmula usada: salário mensal ÷ divisor × (1 + adicional) × quantidade de horas extras no mês. O adicional mínimo considerado é de 50%, nos termos do art. 7º, XVI, da Constituição.</p>
+      </section>
+    </main>
+
+    <footer>
+      <p class="credito">Por Daniele Pires – Perita Judicial e Assistente Técnica</p>
+      <a class="ig" href="https://www.instagram.com/danipericias" target="_blank" rel="noopener noreferrer">@danipericias</a>
+      <p class="oficial">Conteúdo particular, de caráter educativo. Não representa o Ministério do Trabalho e Emprego nem qualquer órgão público.</p>
+    </footer>
+  </div>
+  <script src="calculos.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
